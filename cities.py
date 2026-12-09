@@ -6,7 +6,16 @@ import pandas as pd
 path = sys.argv[1] if len(sys.argv) > 1 else "data/cities_week1.csv"
 
 # TODO: read the file so every value keeps its meaning. See the assignment.
-df = pd.read_csv(path)
+df = pd.read_csv(
+    path,
+    dtype={
+        "country_code": "string",
+        "station_code": "string",
+        "rides": "Int64",
+    },
+    keep_default_na=False,
+    na_values={"rides": ["", "N/A"]},
+)
 
 print(df)
 print()
